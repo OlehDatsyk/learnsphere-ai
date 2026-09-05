@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: learnsphere-ai
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PRIMARY_AI_PROVIDER
+        value: openai
+      - key: FALLBACK_AI_PROVIDER
+        value: anthropic
+      - key: SECONDARY_FALLBACK_AI_PROVIDER
+        value: gemini
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: ANTHROPIC_MODEL
+        value: claude-3-5-haiku-20241022
+      - key: GEMINI_MODEL
+        value: gemini-1.5-flash
+      - key: PASS_THRESHOLD_PERCENT
+        value: "60"
+      - key: MASTERY_THRESHOLD_PERCENT
+        value: "80"
+      - key: DEFAULT_QUIZ_SIZE
+        value: "10"
+      - key: MAX_AI_RETRIES
+        value: "2"
+      - key: MAX_UPLOAD_SIZE_MB
+        value: "10"
+      # Set these in the Render dashboard (do not commit real secrets here):
+      # OPENAI_API_KEY, ANTHROPIC_API_KEY, GEMINI_API_KEY, DATABASE_URL

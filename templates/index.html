@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ app_name }} - {{ app_subtitle }}</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+<link rel="stylesheet" href="/static/css/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div id="toast-container" class="toast-container"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="brand-mark">🎓</span>
+      <div>
+        <div class="brand-name">LearnSphere <span>AI</span></div>
+        <div class="brand-sub">Adaptive Learning &amp; Assessment</div>
+      </div>
+    </div>
+
+    <div class="course-switcher">
+      <label>Active Course</label>
+      <select id="course-switcher"><option value="">Select a course...</option></select>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-item active" data-view="dashboard">📊 Dashboard</button>
+      <button class="nav-item" data-view="courses">📚 Courses</button>
+      <button class="nav-item" data-view="topics">🧩 Topics</button>
+      <button class="nav-item" data-view="lessons">📖 Lessons</button>
+      <button class="nav-item" data-view="assessments">📝 Assessments</button>
+      <button class="nav-item" data-view="results">✅ Results</button>
+      <button class="nav-item" data-view="progress">📈 Progress</button>
+      <button class="nav-item" data-view="mastery">🏆 Mastery</button>
+      <button class="nav-item" data-view="revision">🔁 Revision</button>
+      <button class="nav-item" data-view="tutor">🤖 AI Tutor</button>
+      <button class="nav-item" data-view="reports">📄 Reports</button>
+      <button class="nav-item" data-view="providers">🔌 AI Providers</button>
+      <button class="nav-item" data-view="settings">⚙️ Settings</button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button id="theme-toggle" class="theme-toggle" title="Toggle dark/light mode">🌙 Dark Mode</button>
+      <div class="built-by">Built by Oleh Datsyk</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button id="mobile-nav-toggle" class="mobile-nav-toggle">☰</button>
+      <div id="topbar-title" class="topbar-title">Dashboard</div>
+      <div class="topbar-actions" id="topbar-actions"></div>
+    </header>
+
+    <div class="view-container" id="view-container">
+      <!-- views rendered by app.js -->
+    </div>
+  </main>
+</div>
+
+<div id="modal-root"></div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
