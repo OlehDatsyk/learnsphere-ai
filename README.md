@@ -212,6 +212,17 @@ uvicorn app:app --host 127.0.0.1 --port 8000 --reload
 
 Then open `http://localhost:8000`.
 
+## Running Tests
+
+The test suite (marking, scoring, mastery and adaptive logic, AI provider fallback, validation and the API) needs no API keys or network: AI calls use a built-in fallback.
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest
+```
+
+CI runs the same suite on every push and pull request.
+
 ## Environment Variables
 
 See `.env.example` for the full list with defaults. All AI keys are **optional**.
