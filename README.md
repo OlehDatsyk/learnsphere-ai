@@ -267,3 +267,7 @@ User authentication and roles (Learner / Teacher / Administrator), a Teacher das
 ---
 
 Built by **Oleh Datsyk**
+
+## License
+
+Released under the [MIT License](LICENSE). Copyright (c) 2026 Oleh Datsyk.
